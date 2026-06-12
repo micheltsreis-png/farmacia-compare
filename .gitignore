@@ -1,0 +1,16 @@
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.production
+
+# Backend
+backend/__pycache__/
+backend/scrapers/__pycache__/
+backend/*.html
+backend/dump_*.html
+backend/test_*.py
+backend/inspect_html.py
+
+# Geral
+.DS_Store
+*.pyc

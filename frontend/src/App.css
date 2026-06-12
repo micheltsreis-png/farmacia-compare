@@ -1,0 +1,269 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.app-header {
+  background: #1a6b3a;
+  color: white;
+  padding: env(safe-area-inset-top, 20px) 20px 20px;
+  padding-top: max(env(safe-area-inset-top), 20px);
+  text-align: center;
+}
+
+.app-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  color: white;
+}
+
+.app-header p {
+  margin: 0;
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+
+.app-main {
+  flex: 1;
+  padding: 20px 16px;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 600px) {
+  .app-header h1 { font-size: 2rem; }
+  .app-main { padding: 32px 20px; }
+}
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  font-size: 0.8rem;
+  color: #888;
+  border-top: 1px solid var(--border);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.alert.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.loading-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  justify-content: center;
+  color: #555;
+}
+
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 3px solid #ddd;
+  border-top-color: #1a6b3a;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* SearchBar */
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s;
+  min-width: 0;
+  -webkit-appearance: none;
+}
+
+.search-bar input:focus {
+  border-color: #1a6b3a;
+}
+
+.search-bar button {
+  padding: 14px 20px;
+  background: #1a6b3a;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.search-bar button:hover:not(:disabled) {
+  background: #145c30;
+}
+
+.search-bar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* PriceTable */
+.price-table-wrapper {
+  margin-top: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 500px;
+}
+
+.price-table th {
+  background: #1a6b3a;
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.price-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.price-table tr:hover td {
+  background: #f9fafb;
+}
+
+.price-table .melhor-preco td {
+  background: #ecfdf5;
+  font-weight: 600;
+}
+
+.price-tag {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #1a6b3a;
+}
+
+.badge-melhor {
+  background: #1a6b3a;
+  color: white;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.indisponivel {
+  color: #aaa;
+  font-style: italic;
+}
+
+.link-farmacia {
+  color: #1a6b3a;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.link-farmacia:hover {
+  text-decoration: underline;
+}
+
+/* FilterBar */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  margin: 20px 0 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border: 2px solid #ddd;
+  border-radius: 99px;
+  background: white;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+  color: #555;
+}
+
+.filter-btn:hover {
+  border-color: #1a6b3a;
+  color: #1a6b3a;
+}
+
+.filter-btn.active {
+  background: #1a6b3a;
+  border-color: #1a6b3a;
+  color: white;
+  font-weight: 600;
+}
+
+.filter-count {
+  background: rgba(0,0,0,0.12);
+  border-radius: 99px;
+  font-size: 0.75rem;
+  padding: 1px 7px;
+  font-weight: 700;
+}
+
+.filter-btn.active .filter-count {
+  background: rgba(255,255,255,0.25);
+}
+
+/* Badges de tipo */
+.tipo-badge {
+  font-size: 0.72rem;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-generico {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.badge-referencia {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-similar {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.col-brand {
+  font-size: 0.85rem;
+  color: #666;
+}
